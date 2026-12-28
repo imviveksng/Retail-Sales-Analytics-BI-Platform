@@ -1,0 +1,16 @@
+region_name,customer_city,net_sales,gross_profit,units
+North,Chandigarh,658308.01,218348.01,262
+East,Patna,618150.96,202675.96,275
+Central,Indore,550280.10,177585.10,222
+South,Chennai,528704.97,164224.97,243
+Central,Nagpur,510351.39,171311.39,243
+West,Mumbai,487261.82,166626.82,254
+North,Delhi,459435.08,154995.08,216
+West,Ahmedabad,457840.85,149900.85,211
+Central,Bhopal,446219.55,146839.55,234
+South,Hyderabad,418970.40,136635.40,208
+West,Pune,418320.76,144045.76,208
+East,Kolkata,376745.57,122225.57,183
+South,Bengaluru,341349.34,123599.34,230
+East,Bhubaneswar,340428.34,122828.34,218
+North,Jaipur,336368.10,119233.10,195

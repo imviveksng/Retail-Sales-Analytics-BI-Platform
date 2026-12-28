@@ -1,0 +1,7 @@
+transaction_id,order_id,order_date,product_id,product_name,category,subcategory,brand,customer_id,customer_segment,region,city,quantity,unit_price,unit_cost,discount_pct
+T900001,O90001,2025-01-31,P901,Desk Lamp,Home,Lighting,Lumen,C9001,Consumer,North,Delhi,2,125.25,80,0.10
+T900002,O90001,2025-03-02,P902,Chair,Furniture,Seating,Atlas,C9002,Corporate,East,Patna,1,100,75,0.50
+T900003,O90002,2025-03-03,P901,Desk Lamp,Home,Lighting,Lumen,C9001,Corporate,West,Pune,3,125.25,80,0
+T900004,O90003,2025-02-30,P901,Desk Lamp,Home,Lighting,Lumen,C9003,Consumer,North,Delhi,1,125.25,80,0
+T900005,O90004,2025-02-12,P902,Chair,Furniture,Seating,Atlas,C9004,Consumer,East,Patna,0,100,75,0.05
+T900001,O90001,2025-01-31,P901,Desk Lamp,Home,Lighting,Lumen,C9001,Consumer,North,Delhi,5,125.25,80,0.10

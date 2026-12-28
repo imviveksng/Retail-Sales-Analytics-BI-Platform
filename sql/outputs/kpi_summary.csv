@@ -1,0 +1,2 @@
+records,distinct_order_ids,units,gross_sales,discount_amount,net_sales,total_cost,gross_profit,gross_margin_pct,avg_net_per_line,date_start,date_end
+1600,882,3402,7626798.00,678062.76,6948735.24,4627660.00,2321075.24,33.40,4342.96,2025-01-01,2025-12-31

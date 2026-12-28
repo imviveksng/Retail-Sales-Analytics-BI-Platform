@@ -1,0 +1,30 @@
+{
+  "input_rows": 1600,
+  "accepted": 1600,
+  "rejected": 0,
+  "reasons": {},
+  "products": 30,
+  "customers": 359,
+  "order_ids_with_multiple_customers": 468,
+  "order_ids_with_multiple_dates": 466,
+  "customers_with_multiple_values": {
+    "city": 339,
+    "region": 329,
+    "customer_segment": 276
+  },
+  "customers_with_any_change": 340,
+  "metrics": {
+    "records": 1600,
+    "distinct_order_ids": 882,
+    "units": 3402,
+    "gross_sales": "7626798.00",
+    "discount_amount": "678062.76",
+    "net_sales": "6948735.24",
+    "total_cost": "4627660.00",
+    "gross_profit": "2321075.24",
+    "gross_margin_pct": "33.40",
+    "avg_net_per_line": "4342.96",
+    "date_start": "2025-01-01",
+    "date_end": "2025-12-31"
+  }
+}

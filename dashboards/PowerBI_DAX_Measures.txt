@@ -1,0 +1,45 @@
+// Add each expression separately as a measure on Sales.
+// Import retail_demo.vw_sales_metrics as Sales and retail_demo.dim_date as Calendar.
+// Mark Calendar[calendar_date] as the date column and relate it to Sales[calendar_date].
+
+Total Gross Sales = SUM(Sales[gross_sales])
+
+Total Discount = SUM(Sales[discount_amount])
+
+Total Net Sales = SUM(Sales[net_sales])
+
+Total Cost = SUM(Sales[total_cost])
+
+Total Gross Profit = SUM(Sales[gross_profit])
+
+Gross Margin % = DIVIDE([Total Gross Profit], [Total Net Sales])
+
+Total Units Sold = SUM(Sales[quantity])
+
+Transaction Lines = COUNTROWS(Sales)
+
+Average Net Sales per Line = DIVIDE([Total Net Sales], [Transaction Lines])
+
+Distinct Order IDs = DISTINCTCOUNT(Sales[order_id])
+
+Distinct Customer IDs = DISTINCTCOUNT(Sales[customer_id])
+
+// Remove only the category filter. Product and subcategory filters still apply.
+Category Revenue Share % =
+DIVIDE(
+    [Total Net Sales],
+    CALCULATE([Total Net Sales], REMOVEFILTERS(Sales[category]))
+)
+
+// Use a continuous date table with full calendar months on the axis.
+Previous Month Sales =
+CALCULATE([Total Net Sales], DATEADD('Calendar'[calendar_date], -1, MONTH))
+
+MoM Growth % =
+VAR Prior = [Previous Month Sales]
+RETURN IF(NOT ISBLANK([Total Net Sales]), DIVIDE([Total Net Sales] - Prior, Prior))
+
+// Both controls must equal zero for any non-empty slice. Fixed decimal inputs required.
+Net Sales Variance = [Total Net Sales] - ([Total Gross Sales] - [Total Discount])
+
+Profit Variance = [Total Gross Profit] - ([Total Net Sales] - [Total Cost])
