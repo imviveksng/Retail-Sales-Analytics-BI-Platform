@@ -10,9 +10,9 @@ The Python ETL validates 1,600 synthetic sale lines from 2025. PostgreSQL preser
 
 ![Original Power BI executive overview showing sales by month and category](dashboards/screenshots/executive_overview.png)
 
-*Historical Power BI overview.* The “Order Count” card shows 882 distinct codes. Of those, 468 belong to multiple customers, so the analysis uses average net sales per line. The ₹6.95M sales card also hides a ₹165.24 rounding difference in the old model.
+*Power BI overview.* The “Order Count” card shows 882 distinct codes. Of those, 468 belong to multiple customers, so the analysis uses average net sales per line. The ₹6.95M sales card also hides a ₹165.24 rounding difference in the old model.
 
-The verified figures below come from Python and PostgreSQL. The repository includes the original screenshot, [revised DAX](dashboards/PowerBI_DAX_Measures.txt) and [Desktop rebuild steps](docs/PowerBI_Build_Guide_Detailed.md). The outdated PBIX is excluded. Only the overview has been built.
+The verified figures below come from Python and PostgreSQL. The repository includes the original screenshot, [revised DAX](dashboards/PowerBI_DAX_Measures.txt) and [Desktop rebuild steps](docs/PowerBI_Build_Guide_Detailed.md). 
 
 ## Verified performance
 
