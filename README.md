@@ -1,18 +1,18 @@
 # Retail Sales Analytics & Business Intelligence Platform
 
-**Furniture ranked second in sales, but Home earned ₹31,290.63 more gross profit on ₹275,019.37 less revenue.** This case study examines when sales and profitability point to different products.
+****Home generated ₹31,290.63 more gross profit than Furniture despite ₹275,019.37 less revenue.** Gross margin explains the reversal. Home earned 33.15% on sales, compared with 26.47% for Furniture. The next question is which Furniture discounts delivered enough extra volume to cover the lower margin.
 
-The Python ETL validates 1,600 synthetic sale lines from 2025. PostgreSQL preserves the customer and location details of each transaction and produces 13 analytical reports. The project includes a Power BI preview, revised DAX and 76 automated tests.
+This case study uses 1,600 simulated retail transaction lines from 2025. Python checks the input and calculates amounts to the paise. PostgreSQL independently calculates those amounts in a star schema and exports 13 reports. The Power BI project contains an executive overview and a product and margin analysis.
 
-[Business findings](docs/business_insights.md) · [SQL reports](sql/outputs/) · [Run the project](#installation-and-setup) · [Tests](tests/README.md) · [Power BI guide](docs/PowerBI_Build_Guide_Detailed.md)
+[Business findings](docs/business_insights.md) · [SQL reports](sql/outputs/) · [Power BI project](dashboards/Retail/) · [Run the pipeline](#installation-and-setup) · [Tests](tests/README.md)
 
-## Dashboard preview
+## Explore the analysis
 
-![Original Power BI executive overview showing sales by month and category](dashboards/screenshots/executive_overview.png)
+- **Without installing software**, compare the [category results](sql/outputs/category_performance.csv), [product rankings](sql/outputs/product_rankings.csv) and [monthly trends](sql/outputs/monthly_sales.csv).
+- **In Power BI Desktop**, download the repository, extract it and open `dashboards/Retail/Retail.pbip`. Select **Refresh** to load the embedded sample. Use the [checklist](docs/PowerBI_Build_Checklist.md) to verify the report. Desktop validation is pending.
+- **For a database refresh**, run the pipeline and use the [PostgreSQL connection instructions](docs/PowerBI_Build_Guide_Detailed.md). The portable project uses a fixed snapshot until you switch its source.
 
-*Power BI overview.* The “Order Count” card shows 882 distinct codes. Of those, 468 belong to multiple customers, so the analysis uses average net sales per line. The ₹6.95M sales card also hides a ₹165.24 rounding difference in the old model.
-
-The verified figures below come from Python and PostgreSQL. The repository includes the original screenshot, [revised DAX](dashboards/PowerBI_DAX_Measures.txt) and [Desktop rebuild steps](docs/PowerBI_Build_Guide_Detailed.md). 
+The original `power_bi.pbix` and [preview](dashboards/screenshots/executive_overview.png) show an earlier model. Its cache understates sales by ₹165.24 and counts 882 order codes. Of these, 468 identify more than one customer. The analysis below uses verified transaction lines.
 
 ## Verified performance
 
@@ -50,7 +50,7 @@ The verified figures below come from Python and PostgreSQL. The repository inclu
 |---|---|
 | Python 3.12, Pandas, Decimal | CSV validation, cleaning, rejection reasons, exact monetary arithmetic and quality reports |
 | PostgreSQL 18, SQL, psycopg2 | Client-side COPY, dimensional modelling, constraints, analytical view and 13 CSV reports |
-| Power BI Desktop, Power Query, DAX | Original one-page report, revised measures and manual rebuild plan |
+| Power BI Desktop, Power Query, DAX | Two-page project, embedded sample and optional PostgreSQL source |
 | pytest, pytest-cov | Isolated fixtures, financial controls, database integration tests and Python statement coverage |
 
 ### ETL workflow
@@ -104,7 +104,7 @@ SELECT count(*) AS reused_ids, count(*) FILTER (WHERE customers > 1) AS multiple
 
 ## Power BI and DAX
 
-The overview compares months and categories. The [rebuild guide](docs/PowerBI_Build_Guide_Detailed.md) adds a continuous calendar and outlines Time Trends, Product & Category and Regional Performance. Import the verified view as `Sales`. The [measure file](dashboards/PowerBI_DAX_Measures.txt) includes these definitions.
+The [report project](dashboards/Retail/) uses a date table, transaction-level geography and fixed decimal currency fields. The overview tracks monthly, category and regional results. The second page compares sales by product, margin across discount rates and sales per line. Each page has its own filters. The [measure file](dashboards/PowerBI_DAX_Measures.txt) contains the definitions, including these three.
 
 ```dax
 Total Net Sales = SUM(Sales[net_sales])
@@ -114,11 +114,11 @@ Gross Margin % = DIVIDE([Total Gross Profit], [Total Net Sales])
 Average Net Sales per Line = DIVIDE([Total Net Sales], [Transaction Lines])
 ```
 
-Use fixed decimal amounts. With North and Electronics selected, the expected net sales are ₹486,010.79 for 213 units. Desktop refresh, revised DAX, slicer interactions and drill-down still need the [manual checks](docs/PowerBI_Build_Checklist.md).
+Use fixed decimal amounts. With North and Electronics selected, the expected net sales are ₹486,010.79 for 213 units. Desktop refresh, DAX results and slicer interactions still need the [manual checks](docs/PowerBI_Build_Checklist.md).
 
 ## Data quality and automated testing
 
-**Full validation run · 76 passed, 0 failed, 0 skipped, 0 errors.** The run used Python 3.12.13 and a disposable PostgreSQL 18.4 instance. The 13 integration cases cover loads, joins, constraints, rollback and reconciliation. Python statement coverage was **97.96%** (240 of 245 statements). The suite includes independent integer-paise checks of the entire sample, deliberately invalid fixtures and a 10,000-line smoke test.
+**76 tests passed, including 13 PostgreSQL integration tests.** A repeat run with Python 3.12.16 and PostgreSQL 16.2 regenerated all 13 reports and matched the reference KPI summary. The tests exercise joins, constraints, repeat loading, transaction rollback and line reconciliation. Python statement coverage reached **97.96%** (240 of 245 statements). The suite includes independent checks in integer paise, invalid fixtures and a 10,000-line smoke test. These tests cover the pipeline and database. Power BI uses a separate [Desktop checklist](docs/PowerBI_Build_Checklist.md).
 
 The sample produced zero rejected rows, [zero orphan facts](sql/outputs/integrity.csv) and zero line mismatches. These checks cannot establish whether an order label represents a real basket. See [test setup and scope](tests/README.md).
 
@@ -172,15 +172,13 @@ python -m pytest -ra --cov=scripts --cov-report=term-missing
 
 ### View the dashboard
 
-Open the [genuine preview](dashboards/screenshots/executive_overview.png) directly. For an interactive report, build and save the local Desktop file following the [guide](docs/PowerBI_Build_Guide_Detailed.md). PowerShell can open the saved copy on a computer with Power BI Desktop.
+Keep the `Retail.Report` and `Retail.SemanticModel` folders alongside the project file. From the repository root on Windows with Power BI Desktop installed, open the project and select **Refresh**.
 
 ```powershell
-if (Test-Path .\dashboards\Retail_Sales_BI.pbix) {
-    Invoke-Item .\dashboards\Retail_Sales_BI.pbix
-} else {
-    Invoke-Item .\dashboards\screenshots\executive_overview.png
-}
+Invoke-Item .\dashboards\Retail\Retail.pbip
 ```
+
+The [Power BI guide](docs/PowerBI_Build_Guide_Detailed.md) includes database connection instructions and results to check before sharing.
 
 <details>
 <summary>Repository structure</summary>
@@ -201,6 +199,8 @@ Retail-Sales-Analytics-BI-Platform/
 │   ├── postgresql_schema_and_queries.sql, refresh.sql
 │   └── outputs/                         # 13 CSV reports
 ├── dashboards/
+│   ├── Retail/                              # Portable Power BI project
+│   ├── Sales.pq, Calendar.pq                 # Optional PostgreSQL sources
 │   ├── PowerBI_DAX_Measures.txt
 │   └── screenshots/executive_overview.png
 ├── docs/
@@ -224,7 +224,7 @@ Retail-Sales-Analytics-BI-Platform/
 
 The sample spans one synthetic year. It supports descriptive comparisons, with no basis for causal promotion effects, real customer behaviour or year-over-year forecasts. Gross profit excludes operating expenses. This is a local full refresh with manual Power BI validation.
 
-Next steps are to complete Desktop acceptance, add a CI job with disposable PostgreSQL, and design incremental loading with explicit rules for corrected and late transactions.
+Next steps are to validate the project in Power BI Desktop, capture updated screenshots and automate the database tests in CI.
 
 ## Author
 
